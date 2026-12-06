@@ -12,26 +12,14 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.ParallelDeadlineGroup;
-import edu.wpi.first.wpilibj2.command.WaitCommand;
-import edu.wpi.first.wpilibj2.command.button.CommandGenericHID;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OperatorConstants;
-import frc.robot.commands.arm.RunArm;
-import frc.robot.commands.arm.RunEffector;
-import frc.robot.commands.arm.RunWrist;
-import frc.robot.commands.arm.RunWristTilt;
-import frc.robot.commands.arm.SetArmToAngle;
 import frc.robot.commands.swervedrive.drivebase.AbsoluteDriveAdv;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import java.io.File;
 import swervelib.SwerveInputStream;
-import frc.robot.subsystems.ButtonBoard;
-import frc.robot.subsystems.arm.*;
-import frc.robot.subsystems.arm.Arm.Position;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a "declarative" paradigm, very
@@ -41,13 +29,8 @@ import frc.robot.subsystems.arm.Arm.Position;
 public class RobotContainer
 {
   // Robot subsystems
-  private Effector                    effector = new Effector();
-  private Wrist                       wrist = new Wrist();
-  private Arm                         arm = new Arm();
 
   private final CommandXboxController driverXbox = new CommandXboxController(0);
-  private final ButtonBoard           buttonBoard = new ButtonBoard(new CommandGenericHID(1), arm, wrist, effector);
-  private final CommandXboxController operatorXbox = new CommandXboxController(2);
   private final SwerveSubsystem       drivebase = new SwerveSubsystem(new File(Filesystem.getDeployDirectory(),
                                                                                 "swerve"));
 
@@ -143,13 +126,6 @@ public class RobotContainer
    */
   public RobotContainer()
   {
-    NamedCommands.registerCommand("Source Position", new SetArmToAngle(arm, wrist, Position.kSource));
-    NamedCommands.registerCommand("Trough Position", new SetArmToAngle(arm, wrist, Position.kAUTOTROUGH));
-    NamedCommands.registerCommand("L2 Position", new SetArmToAngle(arm, wrist, Position.kL2));
-    NamedCommands.registerCommand("L3 Position", new SetArmToAngle(arm, wrist, Position.kL3));
-    NamedCommands.registerCommand("L4 Position", new SetArmToAngle(arm, wrist, Position.kL4));
-    NamedCommands.registerCommand("Effector Out", new ParallelDeadlineGroup(new WaitCommand(0.25), new RunEffector(effector, false, false)));
-    NamedCommands.registerCommand("Effector In", new ParallelDeadlineGroup(new WaitCommand(2.5), new RunEffector(effector, true, false)));
     // Configure the trigger bindings
     configureBindings();
     DriverStation.silenceJoystickConnectionWarning(true);
@@ -178,9 +154,6 @@ public class RobotContainer
     drivebase.setDefaultCommand(!RobotBase.isSimulation() ?
                                 driveFieldOrientedAnglularVelocity :
                                 driveFieldOrientedAnglularVelocity);
-
-    CommandScheduler.getInstance().setDefaultCommand(arm, new RunArm(arm, operatorXbox));
-    CommandScheduler.getInstance().setDefaultCommand(wrist, new RunWrist(wrist, operatorXbox));
     
     if (Robot.isSimulation()) {
       driverXbox.start().onTrue(Commands.runOnce(() -> drivebase.resetOdometry(new Pose2d(3, 3, new Rotation2d()))));
@@ -206,11 +179,6 @@ public class RobotContainer
       driverXbox.y().whileTrue(Commands.none());
       driverXbox.start().whileTrue(Commands.none());
       driverXbox.back().whileTrue(Commands.none());
-      driverXbox.leftBumper().whileTrue(new RunWristTilt(wrist, -10));
-      driverXbox.rightBumper().whileTrue(new RunWristTilt(wrist, 10));
-      
-      driverXbox.axisGreaterThan(3, 0.5).whileTrue(new RunEffector(effector, false, false));
-      driverXbox.axisGreaterThan(2, 0.5).whileTrue(new RunEffector(effector, true, false));
     }
   }
 
