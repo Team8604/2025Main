@@ -19,8 +19,8 @@ import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.util.DriveFeedforwards;
 import com.pathplanner.lib.util.swerve.SwerveSetpoint;
 import com.pathplanner.lib.util.swerve.SwerveSetpointGenerator;
-import edu.wpi.first.apriltag.AprilTagFieldLayout;
-import edu.wpi.first.apriltag.AprilTagFields;
+//import edu.wpi.first.apriltag.AprilTagFieldLayout;
+//import edu.wpi.first.apriltag.AprilTagFields;
 import edu.wpi.first.math.controller.SimpleMotorFeedforward;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -37,7 +37,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Config;
 import frc.robot.Constants;
-import frc.robot.subsystems.swervedrive.Vision.Cameras;
+//import frc.robot.subsystems.swervedrive.Vision.Cameras;
 import java.io.File;
 import java.io.IOException;
 import java.util.Arrays;
@@ -67,7 +67,7 @@ public class SwerveSubsystem extends SubsystemBase
   /**
    * AprilTag field layout.
    */
-  private final AprilTagFieldLayout aprilTagFieldLayout = AprilTagFieldLayout.loadField(AprilTagFields.k2025ReefscapeAndyMark);
+  //private final AprilTagFieldLayout aprilTagFieldLayout = AprilTagFieldLayout.loadField(AprilTagFields.k2025ReefscapeAndyMark);
   /**
    * Enable vision odometry updates while driving.
    */
@@ -75,11 +75,11 @@ public class SwerveSubsystem extends SubsystemBase
   /**
    * Array of AprilTag values on the reef. Starts with Blue alliance, moving counterclockwise from the left. Used for {@link SwerveSubsystem#driveToReef}
    */
-  private final int[]               reefArray = {18, 17, 22, 21, 20, 19, 10, 11, 6, 7, 8, 9};
+  //private final int[]               reefArray = {18, 17, 22, 21, 20, 19, 10, 11, 6, 7, 8, 9};
   /**
    * PhotonVision class to keep an accurate odometry.
    */
-  private       Vision              vision;
+  //private       Vision              vision;
 
   /**
    * Initialize {@link SwerveDrive} with the directory provided.
@@ -126,7 +126,7 @@ public class SwerveSubsystem extends SubsystemBase
     swerveDrive.useExternalFeedbackSensor(); // Set the absolute encoder to be used over the internal encoder and push the offsets onto it. Throws warning if not possible
     if (visionDriveTest)
     {
-      setupPhotonVision();
+      //setupPhotonVision();
       // Stop the odometry thread if we are using vision that way we can synchronize updates better.
       swerveDrive.stopOdometryThread();
     }
@@ -158,10 +158,10 @@ public class SwerveSubsystem extends SubsystemBase
   /**
    * Setup the photon vision class.
    */
-  public void setupPhotonVision()
+  /*public void setupPhotonVision()
   {
     vision = new Vision(swerveDrive::getPose, swerveDrive.field);
-  }
+  }*/
 
   @Override
   public void periodic()
@@ -170,7 +170,7 @@ public class SwerveSubsystem extends SubsystemBase
     if (visionDriveTest)
     {
       swerveDrive.updateOdometry();
-      vision.updatePoseEstimation(swerveDrive);
+      //vision.updatePoseEstimation(swerveDrive);
     }
   }
 
@@ -249,7 +249,7 @@ public class SwerveSubsystem extends SubsystemBase
    *
    * @return A {@link Command} which will run the alignment.
    */
-  public Command aimAtTarget(Cameras camera)
+  /*public Command aimAtTarget(Cameras camera)
   {
 
     return run(() -> {
@@ -266,7 +266,7 @@ public class SwerveSubsystem extends SubsystemBase
         }
       }
     });
-  }
+  }*/
 
   /**
    * Get the path follower with events.
@@ -363,7 +363,7 @@ public class SwerveSubsystem extends SubsystemBase
    * @param left {@link Boolean} if the left bumper is pressed
    * @return {@link Command} to drive the robot to the closest reef based on button pressed
    */
-  public Command driveToReef(boolean left) {
+  /*public Command driveToReef(boolean left) {
     // Formula essentially maps (-180, 180) to (0, 5)
     int tagIndex = (int)Math.round(((getHeading().getDegrees() + 180) / 60) + 3) % 6;
     tagIndex += isRedAlliance() ? 6 : 0;
@@ -373,7 +373,7 @@ public class SwerveSubsystem extends SubsystemBase
                                         Units.inchesToMeters(5.5 + 6.47 * (left ? 1 : -1)),  
                                         Rotation2d.fromDegrees(180)));
     return driveToPose(desiredTagPose);
-  }
+  }*/
 
   /**
    * Command to characterize the robot drive motors using SysId
