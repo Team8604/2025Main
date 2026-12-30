@@ -1,7 +1,7 @@
 {
   "location": {
     "front": -11.125,
-    "left": -11.125
+    "left": 11.125
   },
   "absoluteEncoderOffset": 171.4,
   "drive": {
